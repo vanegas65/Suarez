@@ -4,1286 +4,1264 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mi Adviento con Jesús 2026 🤍</title>
+<title>Camino hacia Belén | Adviento 2026</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
 :root {
-    --green: #153e35;
-    --green2: #235d4c;
-    --red: #963d37;
-    --gold: #d9b66e;
-    --cream: #fff5e5;
-    --brown: #76503b;
+  --gold: #e9c879;
+  --cream: #fff1d4;
+  --brown: #4b291b;
+  --dark: #101a17;
+  --green: #193b2d;
 }
 
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-    min-height: 100vh;
-    font-family: 'Poppins', sans-serif;
-    color: white;
-    overflow-x: hidden;
-    background:
-        radial-gradient(circle at 15% 20%, #326d5b 0%, transparent 35%),
-        radial-gradient(circle at 85% 75%, #1c5046 0%, transparent 40%),
-        linear-gradient(135deg, #092d29, #1c5045, #092e2b);
+  min-height: 100vh;
+  font-family: 'Montserrat', sans-serif;
+  color: var(--cream);
+  background:
+    radial-gradient(ellipse at 50% 10%, #344b3d 0%, transparent 48%),
+    linear-gradient(180deg, #101b18, #17271f 55%, #0b1512);
+  overflow-x: hidden;
 }
 
-/* NIEVE */
+/* CIELO Y ESTRELLAS */
 
-.snow {
-    position: fixed;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-    z-index: 20;
+.sky {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
 }
 
-.snowflake {
-    position: absolute;
-    top: -20px;
-    color: white;
-    opacity: .7;
-    animation: snowfall linear infinite;
+.star-dot {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #fff4cf;
+  box-shadow: 0 0 8px #fff0bd;
+  animation: twinkle 2.5s infinite alternate;
 }
 
-@keyframes snowfall {
-    to {
-        transform: translateY(110vh) rotate(360deg);
-    }
+@keyframes twinkle {
+  from { opacity: .25; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1.4); }
 }
 
-/* LUCES */
-
-.lights {
-    position: fixed;
-    top: 8px;
-    width: 100%;
-    display: flex;
-    justify-content: space-around;
-    z-index: 5;
-    pointer-events: none;
+.shooting-star {
+  position: absolute;
+  top: 12%;
+  left: -10%;
+  width: 110px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #fff3bd);
+  transform: rotate(-25deg);
+  animation: shooting 9s linear infinite;
+  opacity: 0;
 }
 
-.light {
-    width: 9px;
-    height: 14px;
-    background: #ffda80;
-    border-radius: 50%;
-    box-shadow: 0 0 12px #ffe7a7;
-    animation: blink 1.5s infinite alternate;
-}
-
-.light:nth-child(3n) {
-    background: #d9574d;
-    box-shadow: 0 0 12px #d9574d;
-}
-
-.light:nth-child(2n) {
-    animation-delay: .5s;
-}
-
-@keyframes blink {
-    from { opacity: .35; }
-    to { opacity: 1; }
+@keyframes shooting {
+  0%, 75% { left: -15%; top: 10%; opacity: 0; }
+  78% { opacity: 1; }
+  90% { left: 110%; top: 42%; opacity: 0; }
+  100% { opacity: 0; }
 }
 
 /* CONTENEDOR */
 
 .container {
-    max-width: 900px;
-    width: 100%;
-    margin: auto;
-    padding: 45px 15px 55px;
-    text-align: center;
-    position: relative;
-    z-index: 2;
+  position: relative;
+  z-index: 1;
+  width: min(1100px, 94%);
+  margin: auto;
+  padding: 35px 0 55px;
+  text-align: center;
 }
 
-/* ENCABEZADO */
-
 .eyebrow {
-    color: var(--gold);
-    font-size: 12px;
-    letter-spacing: 5px;
-    margin-bottom: 12px;
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 13px;
 }
 
 h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(32px, 6vw, 52px);
-    color: var(--cream);
-    text-shadow: 0 4px 15px #061f1c;
+  font-family: 'Cinzel', serif;
+  font-size: clamp(25px, 5vw, 43px);
+  color: #f6dfaa;
+  letter-spacing: 2px;
+  text-shadow: 0 3px 18px #000;
 }
 
-.year {
-    color: var(--gold);
-    font-family: 'Playfair Display', serif;
-    font-size: 29px;
-    margin: 4px 0;
+.subtitle {
+  margin: 12px auto 5px;
+  color: #e7d8bd;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.recipient {
+  color: var(--gold);
+  font-family: 'Great Vibes', cursive;
+  font-size: 31px;
+  margin-top: 5px;
 }
 
 .intro {
-    max-width: 500px;
-    margin: 13px auto 20px;
-    font-size: 13px;
-    line-height: 1.9;
-    color: #e6eee5;
+  max-width: 600px;
+  margin: 15px auto 28px;
+  font-size: 12px;
+  line-height: 1.9;
+  color: #d9d1bd;
 }
 
-/* FRASE */
+/* ESTRELLA DE BELÉN */
 
-.verse {
-    max-width: 470px;
-    margin: 0 auto 35px;
-    padding: 15px;
-    border-top: 1px solid #d9b66e70;
-    border-bottom: 1px solid #d9b66e70;
-    color: #f7dfae;
-    font-family: 'Playfair Display', serif;
-    font-style: italic;
-    font-size: 17px;
-    line-height: 1.6;
+.bethlehem-star {
+  position: relative;
+  width: 62px;
+  height: 62px;
+  margin: 24px auto 15px;
+  color: #ffe8a1;
+  font-size: 54px;
+  line-height: 62px;
+  text-shadow: 0 0 12px #ffdf7a, 0 0 35px #e9b84e;
+  animation: starGlow 3s ease-in-out infinite alternate;
 }
 
-.verse small {
-    display: block;
-    margin-top: 7px;
-    font-family: 'Poppins', sans-serif;
-    font-size: 10px;
-    letter-spacing: 2px;
-    font-style: normal;
-    color: var(--gold);
+.bethlehem-star::after {
+  content: "";
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, #f4cf7020, transparent 68%);
+  z-index: -1;
 }
 
-/* DECORACIONES */
-
-.decoration {
-    position: absolute;
-    top: 230px;
-    font-size: 65px;
-    animation: float 3s ease-in-out infinite;
-    filter: drop-shadow(0 5px 5px #092e2b);
+@keyframes starGlow {
+  from { transform: scale(.92); opacity: .75; }
+  to { transform: scale(1.12); opacity: 1; }
 }
 
-.left {
-    left: 0;
+/* PESEBRE */
+
+.nativity-wrap {
+  width: min(660px, 100%);
+  margin: 0 auto 35px;
+  padding: 0 10px;
 }
 
-.right {
-    right: 0;
-    animation-delay: .7s;
+.stable {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  height: 315px;
+  margin: auto;
+  filter: drop-shadow(0 18px 22px #0008);
 }
 
-@keyframes float {
-    50% { transform: translateY(-12px); }
-}
-
-/* CORONA DE ADVIENTO */
-
-.wreath-section {
-    margin: 0 auto 30px;
-    max-width: 440px;
-}
-
-.wreath-title {
-    font-family: 'Playfair Display', serif;
-    color: #f4d99c;
-    font-size: 20px;
-    margin-bottom: 12px;
-}
-
-.wreath {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 22px;
-    padding: 15px;
-    background: #ffffff0c;
-    border: 1px solid #d9b66e50;
-    border-radius: 15px;
-}
-
-.candle {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 7px;
-}
-
-.flame {
-    font-size: 23px;
-    opacity: .15;
-    filter: grayscale(1);
-}
-
-.candle.lit .flame {
-    opacity: 1;
-    filter: none;
-    animation: glow 1.5s infinite alternate;
-}
-
-@keyframes glow {
-    from { filter: drop-shadow(0 0 2px #ffba55); }
-    to { filter: drop-shadow(0 0 10px #ffcf6b); }
-}
-
-.candle-body {
-    width: 17px;
-    height: 42px;
-    border-radius: 4px 4px 2px 2px;
-    background: #754b9a;
-    box-shadow: inset -4px 0 #0002;
-}
-
-.candle:nth-child(2) .candle-body {
-    background: #754b9a;
-}
-
-.candle:nth-child(3) .candle-body {
-    background: #d4a3a0;
-}
-
-.candle:nth-child(4) .candle-body {
-    background: #754b9a;
-}
-
-.candle:nth-child(5) .candle-body {
-    background: #e5d5a8;
-    height: 48px;
-}
-
-.candle-label {
-    font-size: 9px;
-    color: #f1dfbc;
-}
-
-.wreath-note {
-    font-size: 10px;
-    color: #dce7dd;
-    margin-top: 12px;
-    line-height: 1.6;
-}
-
-/* CASITA */
-
-.house {
-    position: relative;
-    max-width: 590px;
-    width: 100%;
-    margin: 0 auto;
-    padding-top: 90px;
-}
-
-/* TECHO */
+/* Techo de paja */
 
 .roof {
-    position: absolute;
-    top: 25px;
-    left: 4%;
-    width: 92%;
-    height: 150px;
-    background: linear-gradient(145deg, #b96942, #813e31);
-    border: 7px solid #fff0d8;
-    border-bottom: none;
-    border-radius: 100px 100px 10px 10px;
-    clip-path: polygon(50% 0%, 100% 65%, 100% 100%, 0 100%, 0 65%);
+  position: absolute;
+  width: 100%;
+  height: 170px;
+  top: 0;
+  left: 0;
+  background:
+    repeating-linear-gradient(174deg, transparent 0 8px, #5d351b 9px 12px),
+    linear-gradient(180deg, #a8753b, #70421f 55%, #4c2c19);
+  clip-path: polygon(50% 0, 100% 65%, 94% 74%, 50% 20%, 6% 74%, 0 65%);
+  z-index: 3;
 }
 
-/* CUERPO */
-
-.house-body {
-    position: relative;
-    width: 90%;
-    margin: auto;
-    min-height: 440px;
-    padding: 75px 15px 22px;
-    background:
-        repeating-linear-gradient(
-            90deg,
-            #e9c99d 0px,
-            #e9c99d 25px,
-            #dbb586 25px,
-            #dbb586 50px
-        );
-    border: 7px solid #fff0d8;
-    border-radius: 20px 20px 12px 12px;
-    box-shadow: 0 12px 25px #061f1c;
+.roof::after {
+  content: "";
+  position: absolute;
+  inset: 15px 0 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 13px,
+    #d5a35a55 14px 17px
+  );
+  clip-path: polygon(50% 0, 100% 65%, 94% 74%, 50% 20%, 6% 74%, 0 65%);
 }
 
-.house-body::before {
-    content: "";
-    position: absolute;
-    top: -12px;
-    left: -10px;
-    right: -10px;
-    height: 22px;
-    background: #fff8e9;
-    border-radius: 50%;
+/* Paredes */
+
+.stable-wall {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 95px;
+  height: 205px;
+  border: 7px solid #58341e;
+  border-bottom: 10px solid #3a2519;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 34px,
+      #3d2518 35px 39px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      #87562f 0 48px,
+      #714528 49px 53px,
+      #946039 54px 102px
+    );
+  box-shadow: inset 0 0 40px #2b170e;
+  overflow: hidden;
 }
 
-/* BANNER */
+/* Interior oscuro */
 
-.banner {
-    position: absolute;
-    top: -58px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 82%;
-    padding: 13px;
-    background: linear-gradient(120deg, #76251f, #a73d34, #76251f);
-    color: #ffe9b7;
-    font-family: 'Playfair Display', serif;
-    font-size: 23px;
-    border: 2px solid var(--gold);
-    border-radius: 5px;
-    box-shadow: 0 6px 12px #542a22;
-    z-index: 4;
+.stable-inside {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 85%, #e4a74d35, transparent 58%),
+    linear-gradient(#21180f, #382316);
 }
 
-.banner small {
-    display: block;
-    font-size: 14px;
-    margin-top: 3px;
+/* Paja del suelo */
+
+.hay {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: 0;
+  height: 38px;
+  background:
+    repeating-linear-gradient(12deg, transparent 0 8px, #d5a354 9px 11px),
+    linear-gradient(#a97638, #70451f);
+  border-radius: 50% 50% 0 0;
 }
 
-/* CONTADOR */
+/* Figuras del nacimiento */
 
-.countdown {
-    display: inline-block;
-    background: #86372e;
-    color: #ffe6ae;
-    padding: 9px 18px;
-    border-radius: 30px;
-    font-size: 11px;
-    margin-bottom: 17px;
-    border: 1px solid #f4d99c;
+.nativity-figures {
+  position: absolute;
+  z-index: 5;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(4px, 3vw, 24px);
+}
+
+.figure {
+  position: relative;
+  width: 105px;
+  height: 155px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.figure .body {
+  position: absolute;
+  bottom: 0;
+  width: 83px;
+  height: 105px;
+  border-radius: 48% 48% 10% 10%;
+  box-shadow: inset 0 0 12px #0005;
+}
+
+.figure .head {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  width: 39px;
+  height: 44px;
+  border-radius: 50%;
+  background: #c78e62;
+  box-shadow: inset -5px -3px 0 #8c5c42;
+}
+
+.mary .body {
+  background: linear-gradient(90deg, #284a66, #496b88, #1c354b);
+}
+
+.mary .veil {
+  position: absolute;
+  top: 2px;
+  z-index: 3;
+  width: 61px;
+  height: 80px;
+  border-radius: 50% 50% 12px 12px;
+  background: #e8dfc8;
+  clip-path: polygon(50% 0, 100% 28%, 90% 100%, 10% 100%, 0 28%);
+}
+
+.mary .head {
+  top: 18px;
+}
+
+.joseph .body {
+  background: linear-gradient(90deg, #79502c, #a97743, #52341f);
+}
+
+.joseph .beard {
+  position: absolute;
+  top: 37px;
+  z-index: 3;
+  width: 31px;
+  height: 25px;
+  border-radius: 20% 20% 50% 50%;
+  background: #68452c;
+}
+
+.joseph .veil {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  width: 65px;
+  height: 42px;
+  border-radius: 50% 50% 10% 10%;
+  background: #b88b58;
+}
+
+.manger {
+  position: relative;
+  width: 120px;
+  height: 65px;
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+
+.manger-base {
+  position: absolute;
+  bottom: 0;
+  left: 8px;
+  right: 8px;
+  height: 25px;
+  background: linear-gradient(#98602e, #59371e);
+  border: 4px solid #58371f;
+  transform: perspective(60px) rotateX(-8deg);
+}
+
+.manger-legs {
+  position: absolute;
+  bottom: -10px;
+  left: 18px;
+  width: 8px;
+  height: 30px;
+  background: #58371f;
+  transform: rotate(10deg);
+}
+
+.manger-legs.right {
+  left: auto;
+  right: 18px;
+  transform: rotate(-10deg);
+}
+
+.baby {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  z-index: 4;
+  width: 76px;
+  height: 38px;
+  border-radius: 50%;
+  background: #f0dfb9;
+  box-shadow: 0 0 22px #ffdb81a8;
+}
+
+.baby::before {
+  content: "";
+  position: absolute;
+  left: 24px;
+  top: -19px;
+  width: 31px;
+  height: 30px;
+  border-radius: 50%;
+  background: #d5a077;
+  box-shadow: 0 0 0 5px #f0dfb9;
+}
+
+.baby::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  top: -25px;
+  left: 35px;
+  border-radius: 50%;
+  background: #ffe9a7;
+  box-shadow: 0 0 15px 8px #ffdc7b88;
+}
+
+/* Estrella interior */
+
+.inner-star {
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 30px;
+  color: #ffdf85;
+  text-shadow: 0 0 18px #ffdf85;
+  z-index: 4;
+}
+
+/* Luces cálidas */
+
+.lights {
+  position: absolute;
+  z-index: 6;
+  top: 105px;
+  left: 10%;
+  right: 10%;
+  display: flex;
+  justify-content: space-around;
+}
+
+.lights span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f8d77b;
+  box-shadow: 0 0 12px 4px #f5cb6b88;
+}
+
+/* Paja y decoración lateral */
+
+.straw {
+  position: absolute;
+  bottom: 0;
+  width: 85px;
+  height: 35px;
+  background: repeating-linear-gradient(10deg, #b17a36 0 4px, #e1b65d 5px 7px);
+  border-radius: 50%;
+  z-index: 4;
+}
+
+.straw.left { left: 0; }
+.straw.right { right: 0; }
+
+/* TEXTO DEL PESEBRE */
+
+.bethlehem-caption {
+  font-family: 'Great Vibes', cursive;
+  font-size: 30px;
+  color: #f1d28b;
+  margin: 13px 0 30px;
 }
 
 /* CALENDARIO */
 
+.calendar-title {
+  font-family: 'Cinzel', serif;
+  color: var(--gold);
+  font-size: 19px;
+  letter-spacing: 2px;
+  margin: 20px 0 8px;
+}
+
+.calendar-description {
+  font-size: 11px;
+  color: #c9c2b3;
+  margin-bottom: 22px;
+  line-height: 1.7;
+}
+
 .calendar {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 10px;
-    position: relative;
-    z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 13px;
+  max-width: 750px;
+  margin: auto;
 }
 
 .day {
-    position: relative;
-    aspect-ratio: 1;
-    border: 2px solid #fff0d6;
-    border-radius: 10px;
-    background: linear-gradient(145deg, #f5dfc7, #c58f75);
-    box-shadow: 0 4px 0 #82553d;
-    cursor: pointer;
-    transition: .3s;
-    overflow: hidden;
-    color: #fff;
+  position: relative;
+  min-height: 105px;
+  border: 1px solid #b58b4b;
+  border-radius: 9px;
+  color: #f9e8bd;
+  background:
+    linear-gradient(145deg, #34513d, #1a3026);
+  box-shadow: 0 5px 12px #0005, inset 0 0 12px #ffffff08;
+  cursor: pointer;
+  transition: .3s;
+  overflow: hidden;
 }
 
-.day:hover:not(:disabled) {
-    transform: translateY(-5px) scale(1.04);
-    box-shadow: 0 8px 13px #57392b;
+.day::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid #d8b76d55;
+  border-radius: 5px;
+  pointer-events: none;
+}
+
+.day:hover:not(.locked) {
+  transform: translateY(-5px);
+  background: linear-gradient(145deg, #496b4c, #284331);
+  box-shadow: 0 9px 20px #0007, 0 0 15px #d8b76d35;
 }
 
 .day-number {
-    position: absolute;
-    top: 4px;
-    left: 4px;
-    width: 23px;
-    height: 23px;
-    display: grid;
-    place-items: center;
-    background: #92342e;
-    border-radius: 5px;
-    font-size: 11px;
-    font-weight: bold;
+  display: block;
+  font-family: 'Cinzel', serif;
+  font-size: 27px;
+  color: #f4d68d;
+  margin-top: 10px;
 }
 
 .day-icon {
-    height: 100%;
-    display: grid;
-    place-items: center;
-    font-size: clamp(22px, 5vw, 37px);
-    padding-top: 8px;
+  display: block;
+  font-size: 23px;
+  margin-top: 5px;
+}
+
+.day-label {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 1px;
+  margin: 4px 0 10px;
+  color: #e1d4b8;
+}
+
+.day.locked {
+  cursor: not-allowed;
+  filter: grayscale(.55);
+  opacity: .56;
+  background: linear-gradient(145deg, #333b35, #202822);
 }
 
 .day.locked::after {
-    content: "🔒";
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    background: #503c327c;
-    font-size: 21px;
+  content: "🔒";
+  position: absolute;
+  top: 7px;
+  right: 9px;
+  font-size: 12px;
 }
 
 .day.opened {
-    background: linear-gradient(145deg, #fff2c9, #e9c879);
-    border-color: #fff7da;
+  background: linear-gradient(145deg, #74572d, #4a3821);
+  border-color: #e6c77e;
 }
 
-.day.opened .day-icon {
-    filter: drop-shadow(0 2px 2px #8e612b);
-}
-
-.day.opened::after {
-    content: "✨";
-    position: absolute;
-    right: 4px;
-    bottom: 2px;
-    font-size: 13px;
-}
-
-/* BASE */
-
-.house-base {
-    width: 95%;
-    height: 19px;
-    margin: -3px auto 0;
-    background: #fff1d8;
-    border-radius: 50%;
-    box-shadow: 0 5px 0 #bc895d, 0 10px 15px #092e2b;
-}
-
-/* NACIMIENTO */
-
-.nativity {
-    margin: 32px auto 0;
-    max-width: 420px;
-    padding: 17px;
-    background: #ffffff0b;
-    border: 1px solid #d9b66e55;
-    border-radius: 15px;
-}
-
-.nativity-title {
-    font-family: 'Playfair Display', serif;
-    color: #f4d99c;
-    font-size: 20px;
-    margin-bottom: 10px;
-}
-
-.nativity-icons {
-    font-size: 35px;
-    letter-spacing: 7px;
-}
-
-.nativity p {
-    color: #e5ebdf;
-    font-size: 11px;
-    line-height: 1.8;
-    margin-top: 9px;
-}
-
-/* PIE */
-
-.footer {
-    margin-top: 35px;
-}
-
-.footer-icons {
-    font-size: 29px;
-    letter-spacing: 9px;
-}
-
-.footer-text {
-    margin-top: 12px;
-    color: #f4d99c;
-    font-family: 'Playfair Display', serif;
-    font-size: 18px;
-    font-style: italic;
+.day.opened .day-number {
+  color: #ffe5a5;
 }
 
 /* MODAL */
 
 .modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 50;
-    background: #071d1de8;
-    justify-content: center;
-    align-items: center;
-    padding: 18px;
-    overflow-y: auto;
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  padding: 18px;
+  align-items: center;
+  justify-content: center;
+  background: #050b09df;
+  backdrop-filter: blur(7px);
 }
 
 .modal.show {
-    display: flex;
+  display: flex;
 }
 
 .modal-content {
-    position: relative;
-    width: 100%;
-    max-width: 430px;
-    max-height: 90vh;
-    overflow-y: auto;
-    padding: 30px 24px;
-    border: 5px solid #a43c32;
-    border-radius: 20px;
-    background: linear-gradient(145deg, #fff8e9, #f1dfbd);
-    color: #62432e;
-    text-align: center;
-    box-shadow: 0 0 35px #0008;
-    animation: appear .4s ease;
+  position: relative;
+  width: min(470px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 32px 25px;
+  border: 1px solid #c9a45d;
+  border-radius: 15px;
+  text-align: center;
+  background:
+    radial-gradient(circle at top, #3e503a, transparent 55%),
+    linear-gradient(145deg, #1d3026, #111c17);
+  box-shadow: 0 15px 50px #000b;
+  animation: appear .35s ease;
 }
 
 @keyframes appear {
-    from { opacity: 0; transform: scale(.8); }
-    to { opacity: 1; transform: scale(1); }
+  from { opacity: 0; transform: translateY(20px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .close {
-    position: absolute;
-    top: 8px;
-    right: 13px;
-    border: none;
-    background: none;
-    font-size: 29px;
-    color: #98372f;
-    cursor: pointer;
+  position: absolute;
+  top: 12px;
+  right: 17px;
+  border: none;
+  color: #e7d4aa;
+  background: transparent;
+  font-size: 25px;
+  cursor: pointer;
 }
 
 .modal-icon {
-    font-size: 58px;
-    margin-bottom: 8px;
+  font-size: 39px;
+  margin-bottom: 12px;
 }
 
 .modal-content h2 {
-    color: #91352e;
-    font-family: 'Playfair Display', serif;
-    font-size: 28px;
-    margin-bottom: 12px;
+  font-family: 'Cinzel', serif;
+  font-size: 20px;
+  color: #f3d794;
+  margin-bottom: 15px;
 }
 
 .modal-message {
-    font-size: 13px;
-    line-height: 1.9;
-    margin-bottom: 17px;
+  font-size: 13px;
+  line-height: 1.9;
+  color: #eee3cf;
+  margin-bottom: 18px;
 }
 
-.section-title {
-    color: #963d37;
-    font-family: 'Playfair Display', serif;
-    font-size: 18px;
-    margin: 15px 0 7px;
+.verse {
+  border-top: 1px solid #c4a76a55;
+  border-bottom: 1px solid #c4a76a55;
+  padding: 15px 5px;
+  color: #f0d99e;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 17px;
+}
+
+.reference {
+  display: block;
+  color: #c6a45f;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  font-style: normal;
+  margin-top: 6px;
 }
 
 .challenge {
-    padding: 13px;
-    background: #e8d4b5;
-    border-radius: 12px;
-    font-size: 12px;
-    line-height: 1.8;
+  background: #ffffff0b;
+  border: 1px solid #d6b46c66;
+  border-radius: 9px;
+  padding: 15px;
+  margin: 15px 0;
+  text-align: left;
+  color: #f0e4cc;
+  font-size: 12px;
+  line-height: 1.8;
 }
 
-.bible {
-    padding: 12px;
-    margin-top: 12px;
-    border-left: 3px solid #b78b48;
-    background: #fff9eb;
-    font-family: 'Playfair Display', serif;
-    font-style: italic;
-    font-size: 13px;
-    line-height: 1.7;
+.challenge strong {
+  display: block;
+  color: #f2d18a;
+  margin-bottom: 5px;
+  font-family: 'Cinzel', serif;
+  font-size: 12px;
 }
 
 .prayer {
-    font-size: 12px;
-    line-height: 1.8;
-    color: #795239;
+  font-size: 12px;
+  color: #d6c8ae;
+  line-height: 1.8;
+  margin-top: 14px;
 }
 
 .close-button {
-    margin-top: 20px;
-    padding: 11px 28px;
-    background: #92372f;
-    color: white;
-    border: none;
-    border-radius: 30px;
-    cursor: pointer;
-    font-family: inherit;
-    font-weight: 600;
+  margin-top: 22px;
+  padding: 11px 27px;
+  border: 1px solid #d9b86f;
+  border-radius: 25px;
+  background: #b18a45;
+  color: #1d241b;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .3s;
 }
 
 .close-button:hover {
-    background: #692720;
+  background: #e6ca88;
+}
+
+/* PIE */
+
+.footer {
+  margin-top: 40px;
+  color: #b9b09d;
+  font-size: 10px;
+  line-height: 2;
+}
+
+.footer .cross {
+  display: block;
+  color: #e6c77e;
+  font-size: 23px;
+  margin-bottom: 7px;
 }
 
 /* RESPONSIVE */
 
-@media(max-width: 520px) {
-    .container {
-        padding: 38px 8px 40px;
-    }
-
-    .decoration {
-        font-size: 37px;
-        top: 225px;
-    }
-
-    .house {
-        padding-top: 75px;
-    }
-
-    .house-body {
-        width: 96%;
-        padding: 68px 8px 18px;
-        min-height: 350px;
-    }
-
-    .calendar {
-        gap: 6px;
-    }
-
-    .day {
-        border-width: 1px;
-    }
-
-    .day-number {
-        width: 19px;
-        height: 19px;
-        font-size: 9px;
-    }
-
-    .day.locked::after {
-        font-size: 16px;
-    }
-
-    .banner {
-        font-size: 18px;
-    }
-
-    .wreath {
-        gap: 15px;
-    }
-
-    .candle-body {
-        height: 34px;
-    }
-
-    .candle:nth-child(5) .candle-body {
-        height: 40px;
-    }
+@media (max-width: 600px) {
+  .container { padding-top: 25px; }
+  .stable { height: 255px; }
+  .roof { height: 135px; }
+  .stable-wall {
+    top: 76px;
+    height: 170px;
+    left: 3%;
+    right: 3%;
+  }
+  .nativity-figures {
+    bottom: 22px;
+    gap: 0;
+  }
+  .figure {
+    width: 75px;
+    height: 125px;
+  }
+  .figure .body {
+    width: 62px;
+    height: 82px;
+  }
+  .figure .head {
+    width: 32px;
+    height: 35px;
+  }
+  .mary .veil, .joseph .veil {
+    transform: scale(.8);
+  }
+  .manger {
+    width: 90px;
+    transform: scale(.85);
+  }
+  .calendar {
+    gap: 8px;
+  }
+  .day {
+    min-height: 88px;
+  }
+  .day-number { font-size: 22px; }
+  .day-icon { font-size: 19px; }
+  .day-label { font-size: 8px; }
 }
 
-@media(max-width: 350px) {
-    .calendar {
-        gap: 4px;
-    }
-
-    .day-icon {
-        font-size: 22px;
-    }
-
-    .wreath {
-        gap: 10px;
-    }
+@media (max-width: 380px) {
+  .calendar { gap: 5px; }
+  .day { min-height: 78px; }
+  .day-number { font-size: 19px; }
+  .day-icon { font-size: 17px; }
+  .day-label { font-size: 7px; }
 }
 </style>
 </head>
 
 <body>
 
-<div class="snow" id="snow"></div>
-
-<div class="lights">
-    <span class="light"></span><span class="light"></span>
-    <span class="light"></span><span class="light"></span>
-    <span class="light"></span><span class="light"></span>
-    <span class="light"></span><span class="light"></span>
-    <span class="light"></span><span class="light"></span>
-    <span class="light"></span><span class="light"></span>
+<div class="sky" id="sky">
+  <div class="shooting-star"></div>
 </div>
 
 <main class="container">
 
-    <div class="eyebrow">✦ TIEMPO DE ESPERANZA Y FE ✦</div>
+  <p class="eyebrow">Adviento · Navidad 2026</p>
 
-    <h1>Adviento con Jesús</h1>
-    <h2>Jasson Enmanuel Calero Suarez.</h2>
-    <div class="year">2026</div>
+  <h1>Camino hacia Belén</h1>
 
-    <p class="intro">
-        Un camino de 25 días para preparar el corazón,
-        fortalecer la fe y vivir la alegría de esperar
-        el nacimiento de nuestro Salvador.
-    </p>
+  <p class="subtitle">
+    Un camino de fe, esperanza y amor que nos conduce al nacimiento de Jesús.
+  </p>
 
-    <div class="verse">
-        «Preparad el camino del Señor».
-        <small>MARCOS 1, 3</small>
+  <div class="recipient">Para Jasson Enmanuel Calero Suarez</div>
+
+  <p class="intro">
+    Cada día es una oportunidad para acercarnos un poquito más a Dios.
+    Abre una puerta, descubre un mensaje y vive este Adviento con el corazón dispuesto.
+  </p>
+
+  <div class="bethlehem-star">✦</div>
+
+  <!-- PESEBRE -->
+  <section class="nativity-wrap">
+
+    <div class="stable">
+
+      <div class="roof"></div>
+
+      <div class="stable-wall">
+        <div class="stable-inside"></div>
+        <div class="inner-star">✧</div>
+        <div class="hay"></div>
+      </div>
+
+      <div class="lights">
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+      </div>
+
+      <div class="straw left"></div>
+      <div class="straw right"></div>
+
+      <div class="nativity-figures">
+
+        <!-- MARÍA -->
+        <div class="figure mary">
+          <div class="body"></div>
+          <div class="head"></div>
+          <div class="veil"></div>
+        </div>
+
+        <!-- NIÑO JESÚS -->
+        <div class="manger">
+          <div class="manger-legs"></div>
+          <div class="manger-legs right"></div>
+          <div class="baby"></div>
+          <div class="manger-base"></div>
+        </div>
+
+        <!-- SAN JOSÉ -->
+        <div class="figure joseph">
+          <div class="body"></div>
+          <div class="head"></div>
+          <div class="beard"></div>
+          <div class="veil"></div>
+        </div>
+
+      </div>
     </div>
 
-    <!-- CORONA DE ADVIENTO -->
+    <p class="bethlehem-caption">
+      Ha nacido nuestra esperanza...
+    </p>
 
-    <section class="wreath-section">
-        <div class="wreath-title">🕯️ Corona de Adviento</div>
+  </section>
 
-        <div class="wreath">
-            <div class="candle" id="candle1">
-                <span class="flame">🔥</span>
-                <div class="candle-body"></div>
-                <span class="candle-label">Esperanza</span>
-            </div>
+  <h2 class="calendar-title">25 días hacia la Navidad</h2>
 
-            <div class="candle" id="candle2">
-                <span class="flame">🔥</span>
-                <div class="candle-body"></div>
-                <span class="candle-label">Fe</span>
-            </div>
+  <p class="calendar-description">
+    Una pequeña reflexión y un propósito para cada día.<br>
+    Las puertas se abrirán conforme avance diciembre.
+  </p>
 
-            <div class="candle" id="candle3">
-                <span class="flame">🔥</span>
-                <div class="candle-body"></div>
-                <span class="candle-label">Alegría</span>
-            </div>
+  <section class="calendar" id="calendar"></section>
 
-            <div class="candle" id="candle4">
-                <span class="flame">🔥</span>
-                <div class="candle-body"></div>
-                <span class="candle-label">Paz</span>
-            </div>
-
-            <div class="candle" id="candle5">
-                <span class="flame">⭐</span>
-                <div class="candle-body"></div>
-                <span class="candle-label">Cristo</span>
-            </div>
-        </div>
-
-        <p class="wreath-note" id="wreathNote">
-            Cada vela nos recuerda que Jesús es la luz que viene a iluminar el mundo.
-        </p>
-    </section>
-
-    <div class="decoration left">🎄</div>
-    <div class="decoration right">⭐</div>
-
-    <!-- CASITA -->
-
-    <section class="house">
-
-        <div class="roof"></div>
-
-        <div class="banner">
-            Mi camino hacia Belén
-            <small>25 días para recibir a Jesús ✨</small>
-        </div>
-
-        <div class="house-body">
-
-            <div class="countdown" id="countdown">
-                🤍 Cada día, un paso más cerca de Jesús
-            </div>
-
-            <div class="calendar" id="calendar"></div>
-
-        </div>
-
-        <div class="house-base"></div>
-
-    </section>
-
-    <!-- NACIMIENTO -->
-
-    <section class="nativity">
-        <div class="nativity-title">Camino hacia el pesebre</div>
-
-        <div class="nativity-icons">
-            🌟 🐑 🕊️
-            <br>
-            👼🏻 👩🏻‍🍼 👨🏻
-        </div>
-
-        <p>
-            Que nuestro corazón sea un pesebre donde Jesús
-            encuentre un lugar para nacer.
-        </p>
-    </section>
-
-    <footer class="footer">
-        <div class="footer-icons">🕯️ ✨ 🎄 ✨ 🕯️</div>
-
-        <p class="footer-text">
-            Ven, Señor Jesús. Mi corazón te espera. 🤍
-        </p>
-    </footer>
+  <footer class="footer">
+    <span class="cross">✝</span>
+    «Hoy les ha nacido, en la ciudad de David, un Salvador,
+    que es el Mesías, el Señor».<br>
+    Lucas 2, 11
+    <br><br>
+    Que Jesús encuentre siempre un lugar en nuestro corazón. 🤍
+  </footer>
 
 </main>
 
-<!-- VENTANA DE REFLEXIONES -->
+<!-- VENTANA DE CADA DÍA -->
 
 <div class="modal" id="modal">
+  <div class="modal-content">
 
-    <div class="modal-content">
+    <button class="close" onclick="closeModal()" aria-label="Cerrar">×</button>
 
-        <button class="close" onclick="closeModal()">×</button>
+    <div class="modal-icon" id="modalIcon">🕯️</div>
 
-        <div class="modal-icon" id="modalIcon">🕊️</div>
+    <h2 id="modalTitle"></h2>
 
-        <h2 id="modalTitle">Día de Adviento</h2>
+    <p class="modal-message" id="modalMessage"></p>
 
-        <p class="modal-message" id="modalMessage"></p>
-
-        <div class="section-title">✦ Mi propósito de hoy ✦</div>
-        <div class="challenge" id="modalChallenge"></div>
-
-        <div class="section-title">📖 Palabra de Dios</div>
-        <div class="bible" id="modalBible"></div>
-
-        <div class="section-title">🙏 Mi oración</div>
-        <p class="prayer" id="modalPrayer"></p>
-
-        <button class="close-button" onclick="closeModal()">
-            Amén 🤍
-        </button>
-
+    <div class="verse">
+      <span id="modalVerse"></span>
+      <span class="reference" id="modalReference"></span>
     </div>
 
+    <div class="challenge">
+      <strong>✧ Propósito del día</strong>
+      <span id="modalChallenge"></span>
+    </div>
+
+    <p class="prayer" id="modalPrayer"></p>
+
+    <button class="close-button" onclick="closeModal()">
+      Cerrar con una oración
+    </button>
+
+  </div>
 </div>
 
 <script>
 
-// NIEVE ANIMADA
+/* ==================================
+   ESTRELLAS DEL CIELO
+================================== */
 
-const snow = document.getElementById("snow");
+const sky = document.getElementById("sky");
 
-for (let i = 0; i < 65; i++) {
-
-    const flake = document.createElement("span");
-
-    flake.className = "snowflake";
-    flake.textContent = "❄";
-
-    flake.style.left = Math.random() * 100 + "%";
-    flake.style.fontSize = (8 + Math.random() * 13) + "px";
-    flake.style.animationDuration = (6 + Math.random() * 9) + "s";
-    flake.style.animationDelay = (Math.random() * 10) + "s";
-
-    snow.appendChild(flake);
+for (let i = 0; i < 95; i++) {
+  const star = document.createElement("span");
+  star.className = "star-dot";
+  star.style.left = Math.random() * 100 + "%";
+  star.style.top = Math.random() * 100 + "%";
+  star.style.animationDelay = Math.random() * 3 + "s";
+  star.style.animationDuration = (1.5 + Math.random() * 3) + "s";
+  sky.appendChild(star);
 }
 
-// 25 DÍAS DE ADVIENTO
+/* ==================================
+   MENSAJES DEL ADVIENTO
+================================== */
 
-const days = [
+const MENSAJES = [
 
 {
-icon:"🕯️",
-title:"Encender la esperanza",
-message:"Comenzamos este camino especial. El Adviento es un tiempo para detenernos, renovar nuestra fe y preparar el corazón para recibir a Jesús. Que la esperanza vuelva a florecer dentro de nosotros.",
-challenge:"Escribe tres cosas por las que quieres dar gracias a Dios y entrégale en oración aquello que más necesitas.",
-bible:"«El pueblo que caminaba en tinieblas vio una gran luz». — Isaías 9, 1",
-prayer:"Señor, aumenta mi esperanza. Enséñame a confiar en tus promesas y a caminar siempre de tu mano. Amén."
+  t: "Comienza el camino",
+  m: "Hoy comienza un tiempo especial. El Adviento nos invita a preparar el corazón, dejar atrás lo que nos aleja de Dios y volver a mirar la vida con esperanza.",
+  v: "«Preparen el camino del Señor, enderecen sus senderos».",
+  r: "Marcos 1, 3",
+  c: "Dedica unos minutos a pensar qué te gustaría mejorar en tu vida durante este Adviento.",
+  p: "Señor, acompáñame en este camino y enséñame a preparar mi corazón para recibirte."
 },
 
 {
-icon:"🙏",
-title:"Un momento con Dios",
-message:"Entre tantas ocupaciones, Dios siempre espera un momento para encontrarse contigo. No necesitas palabras perfectas, solo un corazón dispuesto a escucharlo.",
-challenge:"Dedica diez minutos a hablar con Dios en silencio. Cuéntale cómo estás y escucha en tu interior.",
-bible:"«Habla, Señor, que tu siervo escucha». — 1 Samuel 3, 10",
-prayer:"Padre, enséñame a buscarte cada día y a reconocer tu voz en medio del ruido del mundo. Amén."
+  t: "La esperanza permanece",
+  m: "Aunque no siempre todo salga como esperamos, Dios sigue obrando incluso en los momentos que no comprendemos. Nunca pierdas la confianza.",
+  v: "«Los que esperan en el Señor renuevan sus fuerzas».",
+  r: "Isaías 40, 31",
+  c: "Escribe tres cosas por las que hoy tienes motivos para agradecer.",
+  p: "Dios mío, ayúdame a confiar en tus tiempos y a no perder nunca la esperanza."
 },
 
 {
-icon:"🤍",
-title:"Un corazón agradecido",
-message:"La gratitud transforma nuestra manera de mirar la vida. Incluso en los días difíciles siempre existe una razón para reconocer la bondad de Dios.",
-challenge:"Agradece personalmente a tres personas que hayan sido una bendición en tu vida.",
-bible:"«Den gracias en toda circunstancia». — 1 Tesalonicenses 5, 18",
-prayer:"Señor, gracias por la vida, por mi familia, por las oportunidades y por las bendiciones que muchas veces no alcanzo a ver. Amén."
+  t: "Aprender a confiar",
+  m: "La fe no significa tener todas las respuestas. Significa caminar con la certeza de que Dios no nos abandona.",
+  v: "«Confía en el Señor con todo tu corazón».",
+  r: "Proverbios 3, 5",
+  c: "Cuando tengas una preocupación, haz una oración y entrégasela a Dios.",
+  p: "Señor, aumenta mi fe y enséñame a confiar en ti."
 },
 
 {
-icon:"🕊️",
-title:"Sembrar la paz",
-message:"Jesús nos invita a ser instrumentos de paz. A veces, una palabra amable o una actitud comprensiva puede cambiar el día de alguien.",
-challenge:"Evita participar en discusiones innecesarias y procura llevar tranquilidad a donde vayas.",
-bible:"«Bienaventurados los que trabajan por la paz». — Mateo 5, 9",
-prayer:"Jesús, haz de mi corazón un lugar de paz. Ayúdame a responder con paciencia y a no devolver mal por mal. Amén."
+  t: "Un corazón agradecido",
+  m: "A veces buscamos grandes motivos para ser felices y olvidamos que muchas bendiciones llegan en las cosas más sencillas.",
+  v: "«Den gracias en toda circunstancia».",
+  r: "1 Tesalonicenses 5, 18",
+  c: "Agradece personalmente a alguien que haya hecho algo bueno por ti.",
+  p: "Gracias, Señor, por las bendiciones que recibo cada día, incluso aquellas que no alcanzo a reconocer."
 },
 
 {
-icon:"❤️",
-title:"Amar como Jesús",
-message:"El amor cristiano no se queda solamente en palabras. Se demuestra con pequeños gestos, servicio, comprensión y generosidad.",
-challenge:"Haz algo bueno por alguien sin esperar reconocimiento ni recompensa.",
-bible:"«Ámense unos a otros como yo los he amado». — Juan 15, 12",
-prayer:"Señor, enséñame a amar como Tú, con humildad, generosidad y un corazón sincero. Amén."
+  t: "Dios tiene sus tiempos",
+  m: "No todo llega cuando queremos, pero eso no significa que Dios se haya olvidado de nosotros. Aprende a esperar sin dejar de creer.",
+  v: "«Todo tiene su momento».",
+  r: "Eclesiastés 3, 1",
+  c: "Piensa en algo que estás esperando y escribe una frase que te recuerde tener paciencia.",
+  p: "Señor, dame paciencia para aceptar tus tiempos y sabiduría para comprender tus caminos."
 },
 
 {
-icon:"🌹",
-title:"De la mano de María",
-message:"María nos enseña a confiar en Dios incluso cuando no conocemos todo el camino. Su disponibilidad y su fe nos ayudan a preparar el corazón para Jesús.",
-challenge:"Reza un Avemaría y medita en el sí de María. Pídele que te ayude a confiar más en Dios.",
-bible:"«Hágase en mí según tu palabra». — Lucas 1, 38",
-prayer:"Virgencita María, acompáñame en este Adviento y enséñame a decir sí a la voluntad de Dios. Amén."
+  t: "La bondad transforma",
+  m: "Un gesto pequeño puede cambiar el día de una persona. La bondad también es una manera de hacer presente a Jesús.",
+  v: "«Ámense los unos a los otros como yo los he amado».",
+  r: "Juan 13, 34",
+  c: "Haz algo bueno por alguien sin esperar reconocimiento.",
+  p: "Jesús, enséñame a tratar a los demás con la misma bondad con la que tú me tratas."
 },
 
 {
-icon:"🎁",
-title:"Un regalo de generosidad",
-message:"No todos los regalos vienen envueltos en papel. A veces, el mejor regalo es compartir lo que tenemos con quien más lo necesita.",
-challenge:"Comparte algo con una persona que lo necesite: alimento, ropa, tiempo o compañía.",
-bible:"«Hay más alegría en dar que en recibir». — Hechos 20, 35",
-prayer:"Señor, dame un corazón generoso, atento a las necesidades de los demás. Amén."
+  t: "María, mujer de fe",
+  m: "María aceptó el llamado de Dios con humildad y confianza. Que su ejemplo nos enseñe a decir sí a los buenos propósitos que Dios pone en nuestro camino.",
+  v: "«Hágase en mí según tu palabra».",
+  r: "Lucas 1, 38",
+  c: "Reza un Ave María y pide a la Virgencita que te ayude a vivir con fe.",
+  p: "Virgencita María, acompáñame y enséñame a confiar en la voluntad de Dios."
 },
 
 {
-icon:"📖",
-title:"Escuchar su Palabra",
-message:"La Palabra de Dios es una guía para nuestra vida. Leerla con calma nos permite conocer mejor a Jesús y descubrir qué quiere enseñarnos.",
-challenge:"Lee el Evangelio de Lucas 1, 26-38. Después escribe qué enseñanza te deja la respuesta de María.",
-bible:"«Dichosos los que escuchan la Palabra de Dios y la cumplen». — Lucas 11, 28",
-prayer:"Espíritu Santo, ilumina mi mente y mi corazón para comprender y vivir la Palabra de Dios. Amén."
+  t: "La alegría de servir",
+  m: "La verdadera alegría no consiste solamente en recibir. También nace cuando compartimos nuestro tiempo, nuestros talentos y lo que somos.",
+  v: "«Hay más alegría en dar que en recibir».",
+  r: "Hechos 20, 35",
+  c: "Ofrece tu ayuda en casa sin que nadie tenga que pedírtela.",
+  p: "Señor, haz de mí una persona dispuesta a servir con alegría."
 },
 
 {
-icon:"🤲",
-title:"Manos que ayudan",
-message:"La fe también se demuestra sirviendo. Jesús nos enseña que cada persona merece ser tratada con dignidad y amor.",
-challenge:"Ayuda en casa sin que te lo pidan. Realiza una tarea que normalmente hace otra persona.",
-bible:"«El Hijo del hombre no ha venido a ser servido, sino a servir». — Marcos 10, 45",
-prayer:"Jesús, dame la humildad necesaria para servir sin quejarme y ayudar con alegría. Amén."
+  t: "Dios escucha",
+  m: "No necesitas palabras perfectas para hablar con Dios. Puedes acercarte a Él tal como eres, con tus alegrías, dudas y preocupaciones.",
+  v: "«Clama a mí y yo te responderé».",
+  r: "Jeremías 33, 3",
+  c: "Busca un momento de silencio y conversa con Dios desde el corazón.",
+  p: "Padre bueno, gracias porque siempre puedo acercarme a ti."
 },
 
 {
-icon:"🕯️",
-title:"Luz para los demás",
-message:"Estamos llamados a reflejar la luz de Cristo en nuestras palabras y acciones. Que nadie se sienta menospreciado por nuestra manera de tratarlo.",
-challenge:"Anima a una persona que esté pasando por un momento difícil. Hazle saber que no está sola.",
-bible:"«Ustedes son la luz del mundo». — Mateo 5, 14",
-prayer:"Señor, que mis palabras y mis acciones puedan llevar un poco de tu luz a los demás. Amén."
+  t: "Ser luz para otros",
+  m: "El mundo necesita personas que transmitan paz, esperanza y bondad. Que tus acciones sean una pequeña luz para quienes te rodean.",
+  v: "«Ustedes son la luz del mundo».",
+  r: "Mateo 5, 14",
+  c: "Anima a alguien que esté pasando por un momento difícil.",
+  p: "Señor, ayúdame a ser luz y a llevar un poquito de tu paz a los demás."
 },
 
 {
-icon:"💜",
-title:"Un corazón que perdona",
-message:"Perdonar no siempre es fácil, pero nos libera de cargar con resentimientos. Dios nos invita a caminar con un corazón dispuesto a sanar.",
-challenge:"Pídele a Dios que te ayude a perdonar a alguien o a reconocer si necesitas pedir perdón.",
-bible:"«Perdónense unos a otros como Dios los ha perdonado en Cristo». — Efesios 4, 32",
-prayer:"Padre, sana las heridas de mi corazón y enséñame a perdonar con sinceridad. Amén."
+  t: "El valor del perdón",
+  m: "Perdonar no siempre es fácil, pero nos permite dejar de cargar con aquello que lastima el corazón. Dios nos enseña a vivir con misericordia.",
+  v: "«Sean misericordiosos como su Padre es misericordioso».",
+  r: "Lucas 6, 36",
+  c: "Pide perdón si has lastimado a alguien o decide dejar de alimentar un resentimiento.",
+  p: "Señor, dame un corazón humilde para pedir perdón y generoso para perdonar."
 },
 
 {
-icon:"🌟",
-title:"La alegría de esperar",
-message:"La alegría cristiana nace de saber que Dios está con nosotros. No depende de que todo sea perfecto, sino de reconocer su presencia.",
-challenge:"Comparte una sonrisa, una palabra amable o un mensaje de ánimo con alguien.",
-bible:"«Alégrense siempre en el Señor». — Filipenses 4, 4",
-prayer:"Señor, que mi alegría tenga sus raíces en Ti y que nunca pierda la ilusión de vivir tu amor. Amén."
+  t: "La oración nos acerca",
+  m: "La oración es un encuentro con Dios. No importa cuánto tiempo tengas, lo importante es acercarte con sinceridad.",
+  v: "«Oren sin cesar».",
+  r: "1 Tesalonicenses 5, 17",
+  c: "Reza un Padre Nuestro con calma, pensando en cada palabra.",
+  p: "Señor, que nunca me falten las ganas de hablar contigo."
 },
 
 {
-icon:"⛪",
-title:"Encuentro con Jesús",
-message:"La Eucaristía es un encuentro especial con Cristo. En ella recibimos su presencia y recordamos el amor inmenso que tiene por nosotros.",
-challenge:"Participa en la Santa Misa, si te es posible, o dedica un momento a visitar el Santísimo Sacramento.",
-bible:"«Yo soy el pan de vida». — Juan 6, 35",
-prayer:"Jesús Eucaristía, gracias por quedarte con nosotros. Aumenta mi fe y mi amor hacia Ti. Amén."
+  t: "Un abrazo que también es oración",
+  m: "Hay gestos sencillos que expresan lo que las palabras no consiguen decir. Hoy recordemos que el cariño, la cercanía y la compañía también son regalos de Dios.",
+  v: "«Ámense cordialmente unos a otros».",
+  r: "Romanos 12, 10",
+  c: "Hoy el reto es dar un abrazo sincero. Que sea un abrazo de esos que transmiten alegría, cariño y paz. 🤍",
+  p: "Señor, bendice a las personas que quiero y enséñame a demostrarles cuánto significan para mí."
 },
 
 {
-icon:"🌿",
-title:"Volver a empezar",
-message:"Dios nunca se cansa de ofrecernos su misericordia. El Adviento también es una oportunidad para reconocer nuestros errores y comenzar de nuevo.",
-challenge:"Haz un examen de conciencia. Si puedes, prepara tu corazón para recibir el sacramento de la Reconciliación.",
-bible:"«Crea en mí, oh Dios, un corazón puro». — Salmo 51, 12",
-prayer:"Señor, ten misericordia de mí. Ayúdame a reconocer mis faltas y a volver a Ti con un corazón sincero. Amén."
+  t: "La humildad de Belén",
+  m: "Jesús eligió nacer en la sencillez de un pesebre. Nos recuerda que lo verdaderamente importante no se mide por las riquezas, sino por el amor que llevamos dentro.",
+  v: "«Encontrarán a un niño envuelto en pañales y acostado en un pesebre».",
+  r: "Lucas 2, 12",
+  c: "Realiza una buena acción en silencio, sin contársela a nadie.",
+  p: "Niño Jesús, enséñame a vivir con sencillez y humildad."
 },
 
 {
-icon:"🫶",
-title:"La familia, un regalo",
-message:"La familia es uno de los espacios donde aprendemos a amar, comprender y compartir. Demos gracias a Dios por quienes caminan a nuestro lado.",
-challenge:"Dedica un tiempo de calidad a tu familia. Escucha, comparte y realiza una pequeña actividad juntos.",
-bible:"«Sobre todo, revístanse del amor». — Colosenses 3, 14",
-prayer:"Señor, bendice mi hogar, protege a mi familia y ayúdanos a vivir unidos en tu amor. Amén."
+  t: "La paz comienza dentro",
+  m: "No siempre podemos controlar lo que sucede a nuestro alrededor, pero podemos pedirle a Dios que nos ayude a conservar la paz del corazón.",
+  v: "«Les dejo la paz, les doy mi paz».",
+  r: "Juan 14, 27",
+  c: "Aléjate unos minutos del ruido, respira y dedica ese momento a Dios.",
+  p: "Jesús, quédate conmigo y llena mi corazón de tu paz."
 },
 
 {
-icon:"🐑",
-title:"Recordar a los pequeños",
-message:"Jesús nos recuerda que el amor de Dios tiene un lugar especial para los pequeños, los humildes y quienes necesitan cuidado.",
-challenge:"Realiza una obra de misericordia. Visita, acompaña o ayuda a alguien que necesite atención.",
-bible:"«Cuanto hicieron a uno de estos hermanos míos más pequeños, a mí me lo hicieron». — Mateo 25, 40",
-prayer:"Jesús, abre mis ojos para reconocer tu presencia en quienes necesitan de mí. Amén."
+  t: "Compartir lo que somos",
+  m: "Todos tenemos algo que ofrecer. No hace falta tener mucho para compartir; una palabra amable o un poco de nuestro tiempo también pueden ser un regalo.",
+  v: "«Cada uno dé como decidió en su corazón».",
+  r: "2 Corintios 9, 7",
+  c: "Comparte algo con alguien: tu tiempo, una ayuda, una comida o una palabra de ánimo.",
+  p: "Señor, que nunca sea indiferente ante las necesidades de los demás."
 },
 
 {
-icon:"🕊️",
-title:"Confiar sin miedo",
-message:"No siempre conocemos lo que vendrá, pero podemos confiar en que Dios nos acompaña. La fe nos ayuda a avanzar incluso cuando tenemos incertidumbre.",
-challenge:"Entrégale a Dios una preocupación que tengas. Reza un Padre Nuestro y confía en su providencia.",
-bible:"«No temas, porque yo estoy contigo». — Isaías 41, 10",
-prayer:"Señor, pongo en tus manos mis preocupaciones, mis proyectos y mi futuro. Que se haga tu voluntad. Amén."
+  t: "La fe en los pequeños pasos",
+  m: "Los grandes cambios comienzan con decisiones pequeñas. No te desanimes si todavía tienes mucho por mejorar; sigue caminando con Dios.",
+  v: "«El que es fiel en lo poco, también es fiel en lo mucho».",
+  r: "Lucas 16, 10",
+  c: "Elige un hábito bueno que quieras fortalecer y comienza hoy.",
+  p: "Señor, acompaña mis pasos y ayúdame a perseverar."
 },
 
 {
-icon:"🌹",
-title:"El sí de María",
-message:"María recibió con fe una misión que cambiaría la historia. Su ejemplo nos recuerda que Dios puede hacer grandes cosas cuando abrimos nuestro corazón.",
-challenge:"Reza el Ángelus o tres Avemarías, meditando en el misterio de la Encarnación.",
-bible:"«El Señor ha hecho en mí maravillas». — Lucas 1, 49",
-prayer:"Madre Santísima, enséñame a confiar en Dios y a responder con generosidad a su llamado. Amén."
+  t: "Dios nunca abandona",
+  m: "En los días buenos y en los difíciles, recuerda que no estás solo. La presencia de Dios puede sostenerte incluso cuando las fuerzas parecen faltar.",
+  v: "«Yo estoy con ustedes todos los días».",
+  r: "Mateo 28, 20",
+  c: "Recuerda una dificultad que hayas superado y reconoce cómo Dios te ha acompañado.",
+  p: "Gracias, Señor, porque tu compañía me sostiene en cada etapa de mi vida."
 },
 
 {
-icon:"⭐",
-title:"Seguir la estrella",
-message:"Los Reyes Magos emprendieron un camino guiados por una estrella. También nosotros necesitamos mantener la mirada puesta en Jesús.",
-challenge:"Piensa en una meta que quieras alcanzar y pregúntate cómo puedes acercarte a ella sin alejarte de Dios.",
-bible:"«Hemos visto salir su estrella y venimos a adorarlo». — Mateo 2, 2",
-prayer:"Señor, sé la luz que guía mis decisiones y no permitas que pierda el camino hacia Ti. Amén."
+  t: "Preparar el corazón",
+  m: "La Navidad se acerca. Más que preparar regalos o celebraciones, este es el momento de revisar nuestro interior y hacer espacio para Jesús.",
+  v: "«Crea en mí, oh Dios, un corazón puro».",
+  r: "Salmo 51, 12",
+  c: "Piensa qué actitud necesitas cambiar para vivir mejor con Dios y con los demás.",
+  p: "Señor, renueva mi corazón y ayúdame a recibirte con alegría."
 },
 
 {
-icon:"🧡",
-title:"Un corazón humilde",
-message:"El nacimiento de Jesús nos muestra que la grandeza de Dios se manifiesta en la sencillez. El pesebre nos invita a vivir con humildad.",
-challenge:"Realiza una buena acción en silencio, sin publicarla ni esperar que alguien te felicite.",
-bible:"«El que se humilla será enaltecido». — Lucas 14, 11",
-prayer:"Jesús, enséñame a vivir con sencillez, humildad y amor verdadero. Amén."
+  t: "La promesa de Dios",
+  m: "Dios cumple sus promesas. La historia de Belén nos recuerda que la esperanza puede llegar de la manera más sencilla e inesperada.",
+  v: "«Para Dios nada es imposible».",
+  r: "Lucas 1, 37",
+  c: "Escribe una intención por la que quieras pedirle a Dios durante esta Navidad.",
+  p: "Padre, pongo en tus manos mis sueños, mis planes y mis preocupaciones."
 },
 
 {
-icon:"🙏",
-title:"Orar por los demás",
-message:"La oración es también una forma de acompañar a quienes amamos. Hoy podemos presentar ante Dios las necesidades de otras personas.",
-challenge:"Haz una lista de cinco personas por las que quieras rezar y dedica un momento de oración por cada una.",
-bible:"«Oren unos por otros». — Santiago 5, 16",
-prayer:"Padre, pongo en tus manos a quienes necesitan fortaleza, salud, consuelo y esperanza. Amén."
+  t: "Amar como Jesús",
+  m: "El amor cristiano se demuestra en la paciencia, el respeto, la comprensión y la capacidad de estar presentes para los demás.",
+  v: "«Hagan todo con amor».",
+  r: "1 Corintios 16, 14",
+  c: "Haz sentir importante a alguien de tu familia con un gesto o unas palabras sinceras.",
+  p: "Jesús, enséñame a amar con acciones y no solamente con palabras."
 },
 
 {
-icon:"🕯️",
-title:"Preparar el corazón",
-message:"La Navidad se acerca. Más importante que preparar la casa es preparar nuestro interior para recibir a Jesús con fe, amor y humildad.",
-challenge:"Busca un momento de silencio. Agradece a Dios por este camino de Adviento y piensa qué necesitas mejorar en tu vida.",
-bible:"«Estén preparados, porque no saben qué día vendrá su Señor». — Mateo 24, 42",
-prayer:"Señor, prepara mi corazón para recibirte y ayúdame a vivir cada día más cerca de Ti. Amén."
+  t: "La alegría de la espera",
+  m: "Cada vez estamos más cerca de celebrar el nacimiento de Jesús. Que la ilusión de estos días no se quede en los adornos, sino que crezca también nuestra fe.",
+  v: "«Alégrense siempre en el Señor».",
+  r: "Filipenses 4, 4",
+  c: "Escucha un villancico y dedica un momento a recordar el verdadero sentido de la Navidad.",
+  p: "Señor, llena mi vida de una alegría que nazca de tu presencia."
 },
 
 {
-icon:"🎄",
-title:"La alegría de Belén",
-message:"Estamos cada vez más cerca de celebrar el nacimiento de Jesús. Que esta espera nos encuentre con un corazón lleno de fe y dispuesto a compartir.",
-challenge:"Coloca el nacimiento en tu hogar o dedica un momento a contemplarlo. Reza por todas las familias.",
-bible:"«Hoy les ha nacido un Salvador». — Lucas 2, 11",
-prayer:"Niño Jesús, ven a mi hogar. Llena nuestra familia de paz, amor y esperanza. Amén."
+  t: "Una noche para recordar",
+  m: "En Belén, una noche sencilla cambió la historia. Que nunca olvidemos que Jesús vino al mundo para acercarnos al amor de Dios.",
+  v: "«La luz brilla en las tinieblas».",
+  r: "Juan 1, 5",
+  c: "Si tienes oportunidad, participa en la Eucaristía o dedica un momento especial a la oración.",
+  p: "Niño Jesús, prepara mi corazón para celebrar tu nacimiento."
 },
 
 {
-icon:"🌠",
-title:"Noche de esperanza",
-message:"Hoy contemplamos el misterio de Belén. Dios se hace pequeño por amor a nosotros. Que esta Nochebuena no olvidemos el verdadero motivo de nuestra alegría.",
-challenge:"Participa en la celebración de Nochebuena, si te es posible. Comparte una oración familiar y recuerda que Jesús es el centro de esta celebración.",
-bible:"«Gloria a Dios en el cielo y en la tierra paz». — Lucas 2, 14",
-prayer:"Señor Jesús, gracias por venir al mundo y regalarnos tu amor. Bendice esta noche, mi hogar y a todas las familias. Amén."
+  t: "La víspera de la Navidad",
+  m: "Mañana celebraremos el nacimiento de nuestro Salvador. Hoy es un buen momento para agradecer, reconciliarnos y recordar lo que realmente importa.",
+  v: "«Gloria a Dios en las alturas y en la tierra paz».",
+  r: "Lucas 2, 14",
+  c: "Reza por tu familia y por todas las personas que necesitan consuelo, salud o esperanza.",
+  p: "Señor, bendice mi hogar y a todas las personas que llevo en el corazón."
 },
 
 {
-icon:"👑",
-title:"¡Ha nacido Jesús!",
-message:"¡Feliz Navidad! Hoy celebramos el nacimiento de nuestro Salvador. Que Jesús renueve nuestra fe, llene de luz nuestro hogar y permanezca siempre en nuestro corazón. Que nunca olvidemos que el mayor regalo de esta Navidad es Él.",
-challenge:"Dedica un momento a contemplar al Niño Jesús en el pesebre. Da gracias por este camino de Adviento y comparte la alegría de su nacimiento con quienes te rodean.",
-bible:"«Y la Palabra se hizo carne y habitó entre nosotros». — Juan 1, 14",
-prayer:"Niño Jesús, nace nuevamente en mi corazón. Quédate conmigo, bendice a mi familia y guía mis pasos. Que mi vida sea siempre un testimonio de tu amor. Amén."
+  t: "¡Ha nacido Jesús!",
+  m: "¡Feliz Navidad! Hoy celebramos el regalo más grande: Dios se hace cercano y nace entre nosotros. Que el Niño Jesús ilumine tu vida, fortalezca tu fe y llene tu hogar de paz. Que nunca te falten motivos para agradecer, personas con quienes compartir y esperanza para seguir adelante. Recuerda siempre que la Navidad no está solamente en lo que vemos, sino en el amor que dejamos nacer en nuestro corazón.",
+  v: "«Hoy les ha nacido un Salvador, que es el Mesías, el Señor».",
+  r: "Lucas 2, 11",
+  c: "Dedica unos minutos a contemplar el nacimiento, agradecerle a Dios por este año y compartir la alegría de Jesús con quienes te rodean. ¡Feliz Navidad! 🎄",
+  p: "Niño Jesús, quédate siempre en mi corazón. Bendice mis pasos, mi familia, mis proyectos y a todas las personas que amo. Amén."
 }
 
 ];
 
-// ICONOS DE LAS VENTANAS
-
-const icons = days.map(day => day.icon);
-
-// FECHA Y DESBLOQUEO
+/* ==================================
+   CALENDARIO Y FECHAS
+================================== */
 
 const calendar = document.getElementById("calendar");
+const modal = document.getElementById("modal");
 
-const today = new Date();
-const year = 2026;
-const month = today.getMonth();
-const date = today.getDate();
+const ICONOS = [
+  "🕯️","⭐","🙏","🤍","🌿",
+  "🕊️","🌹","🎁","📖","✨",
+  "💛","🙏","🤗","🐑","🕯️",
+  "🎄","🌟","🕊️","💫","🙏",
+  "❤️","🎶","⛪","🌠","👶"
+];
 
-const isDecember2026 =
-    today.getFullYear() === year && month === 11;
-
-let availableDay = 0;
-
-if (today.getFullYear() > year ||
-    (today.getFullYear() === year && month > 11)) {
-    availableDay = 25;
-} else if (isDecember2026) {
-    availableDay = Math.min(date, 25);
+function getToday() {
+  const now = new Date();
+  return {
+    year: now.getFullYear(),
+    month: now.getMonth() + 1,
+    day: now.getDate()
+  };
 }
 
-// CREAR VENTANITAS
+function renderCalendar() {
 
-for (let i = 1; i <= 25; i++) {
+  calendar.innerHTML = "";
+
+  const today = getToday();
+
+  MENSAJES.forEach((item, index) => {
+
+    const number = index + 1;
+
+    const isUnlocked =
+      today.year > 2026 ||
+      (today.year === 2026 && today.month === 12 && today.day >= number);
 
     const button = document.createElement("button");
 
     button.className = "day";
 
+    if (!isUnlocked) {
+      button.classList.add("locked");
+    }
+
     button.innerHTML = `
-        <span class="day-number">${i}</span>
-        <span class="day-icon">${icons[i-1]}</span>
+      <span class="day-number">${number}</span>
+      <span class="day-icon">${ICONOS[index]}</span>
+      <span class="day-label">${isUnlocked ? "ABRIR" : "ESPERA"}</span>
     `;
 
-    if (i <= availableDay) {
-        button.classList.add("opened");
-    } else {
-        button.classList.add("locked");
+    if (isUnlocked) {
+      button.addEventListener("click", () => openDay(index));
     }
-
-    button.setAttribute("aria-label", "Día " + i);
-
-    button.addEventListener("click", () => {
-
-        if (i > availableDay) {
-
-            showModal(
-                "🔒",
-                "Un poquito de paciencia",
-                "Esta sorpresa todavía está esperando su día. Vuelve el " +
-                i + " de diciembre y descubre el propósito que Dios tiene preparado para ti. 🤍",
-                "",
-                "",
-                ""
-            );
-
-            return;
-        }
-
-        const surprise = days[i-1];
-
-        showModal(
-            surprise.icon,
-            "Día " + i + ": " + surprise.title,
-            surprise.message,
-            surprise.challenge,
-            surprise.bible,
-            surprise.prayer
-        );
-    });
 
     calendar.appendChild(button);
+  });
 }
 
-// CORONA DE ADVIENTO
+/* ==================================
+   ABRIR MENSAJE
+================================== */
 
-function updateWreath() {
+function openDay(index) {
 
-    let candles = 0;
+  const item = MENSAJES[index];
 
-    if (today.getFullYear() > year ||
-        (today.getFullYear() === year && month > 11)) {
-        candles = 4;
-    } else if (isDecember2026) {
+  document.getElementById("modalIcon").textContent = ICONOS[index];
+  document.getElementById("modalTitle").textContent =
+    `Día ${index + 1}: ${item.t}`;
 
-        // Adviento 2026 comienza el 29 de noviembre.
-        const adventStart = new Date(2026, 10, 29);
-        const current = new Date(2026, 11, date);
+  document.getElementById("modalMessage").textContent = item.m;
+  document.getElementById("modalVerse").textContent = item.v;
+  document.getElementById("modalReference").textContent = item.r;
+  document.getElementById("modalChallenge").textContent = item.c;
+  document.getElementById("modalPrayer").textContent = "🙏 " + item.p;
 
-        if (current >= adventStart) {
-            candles = Math.min(
-                4,
-                Math.floor((current - adventStart) / (7 * 86400000)) + 1
-            );
-        }
-    }
-
-    for (let i = 1; i <= 4; i++) {
-        document.getElementById("candle" + i)
-            .classList.toggle("lit", i <= candles);
-    }
-
-    document.getElementById("candle5")
-        .classList.toggle("lit", isDecember2026 && date === 25);
-
-    const notes = [
-        "Cada vela nos recuerda que Jesús es la luz que viene a iluminar el mundo.",
-        "Primera vela: la esperanza nos invita a confiar en las promesas de Dios.",
-        "Dos velas encendidas: la fe nos sostiene mientras esperamos al Señor.",
-        "Tres velas encendidas: la alegría nos recuerda que Jesús está cerca.",
-        "Cuatro velas encendidas: la paz de Cristo llena nuestro corazón."
-    ];
-
-    document.getElementById("wreathNote").textContent =
-        candles === 0 ? notes[0] : notes[candles];
-}
-
-updateWreath();
-
-// MODAL
-
-function showModal(icon, title, message, challenge, bible, prayer) {
-
-    document.getElementById("modalIcon").textContent = icon;
-    document.getElementById("modalTitle").textContent = title;
-    document.getElementById("modalMessage").textContent = message;
-    document.getElementById("modalChallenge").textContent = challenge;
-    document.getElementById("modalBible").textContent = bible;
-    document.getElementById("modalPrayer").textContent = prayer;
-
-    document.getElementById("modal").classList.add("show");
+  modal.classList.add("show");
+  document.body.style.overflow = "hidden";
 }
 
 function closeModal() {
-    document.getElementById("modal").classList.remove("show");
+  modal.classList.remove("show");
+  document.body.style.overflow = "auto";
 }
 
-// CERRAR AL TOCAR FUERA
-
-document.getElementById("modal").addEventListener("click", function(e) {
-    if (e.target === this) closeModal();
+modal.addEventListener("click", function(event) {
+  if (event.target === modal) {
+    closeModal();
+  }
 });
 
-// CERRAR CON ESCAPE
-
-document.addEventListener("keydown", function(e) {
-    if (e.key === "Escape") closeModal();
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") {
+    closeModal();
+  }
 });
 
-// MENSAJE DE FE SEGÚN LA FECHA
+/* INICIAR */
 
-const countdown = document.getElementById("countdown");
-
-if (today.getFullYear() < year ||
-    (today.getFullYear() === year && month < 11)) {
-
-    countdown.textContent =
-        "🤍 Prepárate: pronto comenzará nuestro camino hacia Belén";
-
-} else if (today.getFullYear() === year && month === 11 && date <= 24) {
-
-    countdown.textContent =
-        "✨ " + (25 - date) + " días para celebrar el nacimiento de Jesús ✨";
-
-} else if (today.getFullYear() === year && month === 11 && date === 25) {
-
-    countdown.textContent =
-        "🎄 ¡Hoy ha nacido nuestro Salvador! ¡Feliz Navidad!";
-
-} else {
-
-    countdown.textContent =
-        "🤍 Que la luz de Jesús permanezca siempre en tu corazón";
-}
+renderCalendar();
 
 </script>
 
 </body>
 </html>
+
